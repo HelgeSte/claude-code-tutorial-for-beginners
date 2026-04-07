@@ -1,0 +1,20 @@
+Since claude doesn't know anything about your codebase at the beginning of each
+session, you should use CLAUDE.md to onboard Claude into your codebase. At a 
+high level, this means it should cover:
+
+- WHAT: tell Claude about the tech, your stack, the project structure. Give Claude
+    a map of the codebase. This is especially important in monorepos! Tell Claude
+    what the apps are, what the shared packages are, and what everything is for so
+    that it knows where to look for things.
+
+- WHY: tell Claude the purpose of the project and what everything is doing in the
+    repository. What are the purpose and function of the different parts of the
+    project?
+
+- HOW: tell Claude how it should work on the project. For example, you use use
+    "bun" instead of "node"? You want to include all the information it needs to
+    actually do meaningful work on the project. How can Claude verify Claude's 
+    changes? How can it run tests, typechecks and compilation steps?
+
+But the way you do this is important! Don't try to stuff every command Claude
+could need to run in your CLAUDE.md file - you will get sub-optimal results.
