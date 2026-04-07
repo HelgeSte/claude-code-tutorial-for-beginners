@@ -128,6 +128,7 @@ router.get('/', async (req, res) => {
         title: chore.title,
         color: chore.color,
         due_date: date,
+        time: chore.time ?? '12:00',
         assigned_to: chore.assigned_to,
         assigned_name: chore.assigned_to ? (memberMap.get(chore.assigned_to) ?? null) : null,
         completed: !!comp,
@@ -138,7 +139,7 @@ router.get('/', async (req, res) => {
     }
   }
 
-  instances.sort((a, b) => a.due_date.localeCompare(b.due_date) || a.title.localeCompare(b.title));
+  instances.sort((a, b) => a.due_date.localeCompare(b.due_date) || a.time.localeCompare(b.time) || a.title.localeCompare(b.title));
   res.json(instances);
 });
 

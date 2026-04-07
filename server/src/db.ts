@@ -41,4 +41,11 @@ export async function initDb(): Promise<void> {
   } catch {
     // Column already exists — ignore
   }
+
+  // Migration: add time column to chores if it doesn't exist yet
+  try {
+    await db.execute(`ALTER TABLE chores ADD COLUMN time TEXT NOT NULL DEFAULT '12:00'`);
+  } catch {
+    // Column already exists — ignore
+  }
 }

@@ -7,6 +7,7 @@ interface Props {
   chore?: Chore;
   members: TeamMember[];
   defaultDate?: string;
+  defaultTime?: string;
   onClose: () => void;
   onSaved: () => void;
 }
@@ -24,7 +25,7 @@ const COLOR_PRESETS = [
   '#9b59b6', '#1abc9c', '#e67e22', '#e91e63',
 ];
 
-export default function ChoreModal({ chore, members, defaultDate, onClose, onSaved }: Props) {
+export default function ChoreModal({ chore, members, defaultDate, defaultTime, onClose, onSaved }: Props) {
   const today = defaultDate ?? new Date().toISOString().slice(0, 10);
 
   const [title, setTitle] = useState(chore?.title ?? '');
@@ -34,6 +35,7 @@ export default function ChoreModal({ chore, members, defaultDate, onClose, onSav
   const [interval, setInterval] = useState<number>(chore?.recurrence_interval ?? 2);
   const [startDate, setStartDate] = useState(chore?.start_date ?? today);
   const [endDate, setEndDate] = useState(chore?.end_date ?? '');
+  const [time, setTime] = useState(chore?.time ?? defaultTime ?? '12:00');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -53,6 +55,7 @@ export default function ChoreModal({ chore, members, defaultDate, onClose, onSav
       recurrence_interval: recurrence === 'every_n' ? interval : null,
       start_date: startDate,
       end_date: endDate || null,
+      time,
     };
 
     try {
@@ -126,6 +129,11 @@ export default function ChoreModal({ chore, members, defaultDate, onClose, onSav
           <label>
             Start date
             <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} />
+          </label>
+
+          <label>
+            Time
+            <input type="time" value={time} onChange={e => setTime(e.target.value)} />
           </label>
 
           <label>

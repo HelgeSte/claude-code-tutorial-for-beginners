@@ -1,0 +1,103 @@
+.week-grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid #e8e8e8;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+
+.wg-header {
+  display: grid;
+  grid-template-columns: 56px repeat(7, 1fr);
+  border-bottom: 1px solid #e8e8e8;
+  background: #fff;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.wg-day-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-left: 1px solid #e8e8e8;
+}
+
+.wg-day-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.wg-day-num {
+  font-size: 20px;
+  font-weight: 400;
+  color: #333;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.wg-day-num.today {
+  background: #4f86f7;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Scrollable body ─────────────────────────────────── */
+
+.wg-body {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Shared gutter column */
+.wg-gutter {
+  width: 56px;
+  flex-shrink: 0;
+  border-right: 1px solid #e8e8e8;
+}
+
+/* ── Hour rows ───────────────────────────────────────── */
+
+.wg-hour-row {
+  display: grid;
+  grid-template-columns: 56px repeat(7, 1fr);
+  height: 48px;
+  box-sizing: border-box;
+}
+
+.wg-time-label {
+  font-size: 11px;
+  color: #aaa;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 4px 6px 0 0;
+  transform: translateY(-8px); /* sit above the line, like Google Calendar */
+  pointer-events: none;
+}
+
+.wg-hour-cell {
+  border-left: 1px solid #e8e8e8;
+  border-bottom: 1px solid #f0f0f0;
+  box-sizing: border-box;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.wg-hour-row:last-child .wg-hour-cell {
+  border-bottom: 1px solid #e8e8e8;
+}

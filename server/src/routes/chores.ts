@@ -20,6 +20,7 @@ router.post('/', async (req, res) => {
     recurrence_interval = null,
     start_date,
     end_date = null,
+    time = '12:00',
   } = req.body as Partial<Chore>;
 
   if (!title?.trim()) { res.status(400).json({ error: 'title is required' }); return; }
@@ -32,9 +33,9 @@ router.post('/', async (req, res) => {
   }
 
   const result = await db.execute({
-    sql: `INSERT INTO chores (title, color, assigned_to, recurrence, recurrence_interval, start_date, end_date)
-          VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *`,
-    args: [title.trim(), color, assigned_to, recurrence, recurrence_interval, start_date, end_date],
+    sql: `INSERT INTO chores (title, color, assigned_to, recurrence, recurrence_interval, start_date, end_date, time)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`,
+    args: [title.trim(), color, assigned_to, recurrence, recurrence_interval, start_date, end_date, time],
   });
   res.status(201).json(result.rows[0]);
 });
@@ -53,6 +54,7 @@ router.put('/:id', async (req, res) => {
     recurrence_interval = cur.recurrence_interval,
     start_date = cur.start_date,
     end_date = cur.end_date,
+    time = cur.time,
   } = req.body as Partial<Chore>;
 
   if (!VALID_RECURRENCES.includes(recurrence as RecurrenceType)) {
@@ -60,9 +62,9 @@ router.put('/:id', async (req, res) => {
   }
 
   const result = await db.execute({
-    sql: `UPDATE chores SET title=?, color=?, assigned_to=?, recurrence=?, recurrence_interval=?, start_date=?, end_date=?
+    sql: `UPDATE chores SET title=?, color=?, assigned_to=?, recurrence=?, recurrence_interval=?, start_date=?, end_date=?, time=?
           WHERE id=? RETURNING *`,
-    args: [title, color, assigned_to, recurrence, recurrence_interval, start_date, end_date, id],
+    args: [title, color, assigned_to, recurrence, recurrence_interval, start_date, end_date, time, id],
   });
   res.json(result.rows[0]);
 });

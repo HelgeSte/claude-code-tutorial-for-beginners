@@ -15,6 +15,7 @@ export interface Chore {
   recurrence_interval: number | null;
   start_date: string;
   end_date: string | null;
+  time: string;
 }
 
 export interface Completion {
@@ -30,6 +31,7 @@ export interface CalendarInstance {
   title: string;
   color: string;
   due_date: string;
+  time: string;
   assigned_to: number | null;
   assigned_name: string | null;
   completed: boolean;

@@ -49,6 +49,31 @@
 }
 .today-btn:hover { background: #f0f0f0; }
 
+.view-toggle {
+  display: flex;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.view-btn {
+  padding: 5px 14px;
+  border: none;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  color: #444;
+}
+.view-btn + .view-btn {
+  border-left: 1px solid #d0d0d0;
+}
+.view-btn:hover { background: #f0f0f0; }
+.view-btn.active {
+  background: #4f86f7;
+  color: #fff;
+}
+
 .loading-dot {
   width: 8px;
   height: 8px;
