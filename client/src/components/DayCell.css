@@ -1,0 +1,52 @@
+.day-cell {
+  min-height: 90px;
+  border: 1px solid #e8e8e8;
+  padding: 4px;
+  box-sizing: border-box;
+  background: #fff;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background 0.1s;
+}
+
+.day-cell:hover {
+  background: #f7f9ff;
+}
+
+.day-cell.other-month {
+  background: #fafafa;
+  opacity: 0.5;
+}
+
+.day-cell.today .day-number {
+  background: #4f86f7;
+  color: #fff;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  line-height: 22px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
