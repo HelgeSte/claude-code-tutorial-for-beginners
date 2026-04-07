@@ -1,3 +1,5 @@
+Kilde:
+
 Since claude doesn't know anything about your codebase at the beginning of each
 session, you should use CLAUDE.md to onboard Claude into your codebase. At a 
 high level, this means it should cover:
